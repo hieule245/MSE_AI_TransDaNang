@@ -1,0 +1,28 @@
+services:
+  traffic-ai:
+    build: .
+    container_name: mse_ai_traffic_danang
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_KEY=${SUPABASE_KEY}
+      - VIDEO_SOURCE=${VIDEO_SOURCE}
+      - SAVE_INTERVAL=${SAVE_INTERVAL:-300}
+      - DETECTION_CONFIDENCE=${DETECTION_CONFIDENCE:-0.5}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./config:/app/config
+    networks:
+      - traffic-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  traffic-network:
+    driver: bridge
